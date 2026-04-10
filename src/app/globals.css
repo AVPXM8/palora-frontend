@@ -1,26 +1,163 @@
+@charset "UTF-8";
+/**
+ * Palora Global Styles
+ * Note: @theme, @plugin, @custom-variant, and @apply are standard Tailwind CSS v4 at-rules.
+ * If your IDE shows "Unknown at-rule" warnings, ensure you have the latest Tailwind CSS extension installed.
+ */
 @import "tailwindcss";
 
+@plugin "tailwindcss-animate";
+
+/* Custom fonts */
+@theme {
+  --font-headline: var(--font-manrope);
+  --font-body: var(--font-be-vietnam-pro);
+  --font-label: var(--font-be-vietnam-pro);
+  
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+@custom-variant dark (&:is(.dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5faf8;
+  --foreground: #171d1c;
+  
+  --card: #ffffff;
+  --card-foreground: #171d1c;
+  
+  --popover: #ffffff;
+  --popover-foreground: #171d1c;
+  
+  --primary: #00685f;
+  --primary-foreground: #ffffff;
+  
+  --secondary: #0058be;
+  --secondary-foreground: #ffffff;
+  
+  --muted: #eaefed;
+  --muted-foreground: #6d7a77;
+  
+  --accent: #e4e9e7;
+  --accent-foreground: #171d1c;
+  
+  --destructive: #ba1a1a;
+  --destructive-foreground: #ffffff;
+  
+  --border: #eaefed;
+  --input: #e4e9e7;
+  --ring: #008378;
+  
+  --radius: 1rem;
+
+  /* Palora Specific semantic colors */
+  --tertiary: #006947;
+  --tertiary-foreground: #ffffff;
+  --surface: #f5faf8;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f0f5f2;
+  --surface-container: #eaefed;
+  --surface-container-high: #e4e9e7;
+  --surface-container-highest: #dee4e1;
+  --surface-variant: #dee4e1;
+  --on-surface-variant: #3d4947;
+}
+
+.dark {
+  --background: #00201d;
+  --foreground: #f4fffc;
+  
+  --card: #00201d;
+  --card-foreground: #f4fffc;
+  
+  --popover: #00201d;
+  --popover-foreground: #f4fffc;
+  
+  --primary: #6bd8cb;
+  --primary-foreground: #003732;
+  
+  --secondary: #adc6ff;
+  --secondary-foreground: #002e69;
+  
+  --muted: #171d1c;
+  --muted-foreground: #bcc9c6;
+  
+  --accent: #2c3130;
+  --accent-foreground: #f4fffc;
+  
+  --destructive: #ffb4ab;
+  --destructive-foreground: #690005;
+  
+  --border: #3d4947;
+  --input: #2c3130;
+  --ring: #6bd8cb;
+  
+  /* Palora Specific */
+  --tertiary: #4edea3;
+  --tertiary-foreground: #003825;
+  --surface: #00201d;
+  --surface-container-lowest: #000000;
+  --surface-container-low: #00201d;
+  --surface-container: #003732;
+  --surface-container-high: #005049;
+  --surface-container-highest: #2c3130;
+  --surface-variant: #3d4947;
+  --on-surface-variant: #bcc9c6;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-foreground: var(--tertiary-foreground);
+  --color-surface: var(--surface);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-surface-variant: var(--surface-variant);
+  --color-on-surface-variant: var(--on-surface-variant);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.glass-effect {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.tinted-shadow {
+  box-shadow: 0px 20px 40px rgba(0, 106, 97, 0.06);
 }
